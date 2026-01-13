@@ -9,6 +9,8 @@ import UIKit
 import SnapKit
 
 final class MainViewController: UIViewController {
+    
+    weak var coordinator: AppCoordinator?
 
     private lazy var openDetailButton: UIButton = {
         let button = UIButton(type: .system)
@@ -41,7 +43,7 @@ final class MainViewController: UIViewController {
 
     @objc
     private func didTapOpen() {
-        navigationController?.pushViewController(DetailViewController(), animated: true)
+        coordinator?.showDetail()
     }
 
 }
